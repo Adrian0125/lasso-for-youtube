@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html dark lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture: playlist multi-select</title>
+<!--
+  Fake YouTube playlist page that mirrors the live Watch Later structure (dumped 2026-12-19).
+  Open it in a browser to try the feature without a YouTube account.
+  Add ?fail to the URL to make the remove request fail.
+-->
+<link rel="stylesheet" href="../src/features/playlist-select/styles.css">
+<style>
+  html { --yt-spec-base-background:#0f0f0f; --yt-spec-text-primary:#f1f1f1; --yt-spec-call-to-action:#3ea6ff; --yt-spec-raised-background:#212121; }
+  body { margin:0; background:#0f0f0f; color:#f1f1f1; font-family:Roboto, Arial, sans-serif; }
+  ytd-browse { display:flex; gap:24px; padding:24px; }
+  ytd-playlist-header-renderer { display:block; width:300px; flex:none; }
+  .thumbnail-and-metadata-wrapper { background:linear-gradient(#2a3140,#1b1f27); border-radius:16px; padding:20px; }
+  .thumbnail-and-metadata-wrapper h1 { font-size:24px; margin:12px 0 6px; }
+  .buttons { display:flex; gap:8px; margin-top:12px; }
+  .buttons a { flex:1; text-align:center; padding:9px 0; border-radius:18px; text-decoration:none; font-weight:500; font-size:14px; }
+  .play { background:#fff; color:#0f0f0f; } .shuffle { background:rgba(255,255,255,.1); color:#f1f1f1; }
+  ytd-playlist-video-list-renderer { display:block; flex:1; }
+  ytd-playlist-video-renderer { display:flex; align-items:center; gap:10px; padding:8px; }
+  #index-container { width:32px; text-align:center; color:#aaa; font-size:12px; }
+  ytd-thumbnail { display:block; width:160px; height:90px; flex:none; }
+  ytd-thumbnail a { display:block; width:100%; height:100%; border-radius:8px; }
+  #meta { flex:1; } #meta a { color:#f1f1f1; text-decoration:none; font-size:16px; font-weight:500; }
+  #meta .by { color:#aaa; font-size:12px; margin-top:4px; }
+  #menu button { background:none; border:0; color:#aaa; font-size:20px; cursor:pointer; width:40px; height:40px; border-radius:50%; }
+  #status { position:fixed; top:8px; right:12px; font-size:12px; color:#aaa; }
+</style>
+</head>
+<body>
+<div id="status">navigated: <span id="nav">none</span> · menu clicks: <span id="menus">0</span> · requests: <span id="reqs">0</span></div>
+<ytd-browse page-subtype="playlist">
+  <ytd-playlist-header-renderer>
+    <div class="immersive-header-container"><div class="immersive-header-content">
+      <div class="thumbnail-and-metadata-wrapper">
+        <div style="height:150px;border-radius:12px;background:linear-gradient(135deg,#444,#888)"></div>
+        <h1>Watch later</h1>
+        <div><span>Demo channel</span></div>
+        <div style="color:#bbb;font-size:12px;margin-top:6px"><span><span>5</span><span> videos</span></span> · No views · Updated today</div>
+        <div class="buttons"><a class="play" href="#play-all">Play all</a><a class="shuffle" href="#shuffle">Shuffle</a></div>
+      </div>
+    </div></div>
+  </ytd-playlist-header-renderer>
+  <ytd-playlist-video-list-renderer><div id="contents"></div></ytd-playlist-video-list-renderer>
+</ytd-browse>
+
+<script>
+  // Fake environment
+  Object.defineProperty(document, "cookie", { get: () => "PREF=x; SAPISID=fakesapisid; __Secure-3PAPISID=fake3p" });
+  window.ytcfg = { get: (k) => ({ INNERTUBE_API_KEY: "fake-key", INNERTUBE_CONTEXT: { client: { clientName: "WEB" } }, SESSION_INDEX: 0, INNERTUBE_CONTEXT_CLIENT_NAME: 1, INNERTUBE_CLIENT_VERSION: "2.0" })[k] };
+  window.sentBodies = [];
+  window.fetch = async (url, init) => {
+    document.getElementById("reqs").textContent = String(window.sentBodies.push({ url, headers: init.headers, body: JSON.parse(init.body) }));
+    await new Promise((r) => setTimeout(r, 400));
+    if (location.search.includes("fail")) return new Response("{}", { status: 403 });
+    return new Response(JSON.stringify({ status: "STATUS_SUCCEEDED" }), { status: 200 });
+  };
+  addEventListener("hashchange", () => { document.getElementById("nav").textContent = location.hash; });
+
+  // Rows: 2 and 4 are the same video (different setVideoId); 5 has no remove action.
+  const videos = [
+    ["v1", "S1", "Building a Dual RTX 5090 Rig for Local AI", "Linus Tech Tips", "#3b4a5a,#9aa7b3", true],
+    ["v2", "S2", "Anyone Can Build. This Will Get You Noticed", "A Life Engineered", "#d9a441,#e85d3a", true],
+    ["v3", "S3", "The Mental Health Industrial Complex", "John Stossel", "#7b1e1e,#d0d0d0", true],
+    ["v2", "S4", "Anyone Can Build. This Will Get You Noticed (again)", "A Life Engineered", "#d9a441,#e85d3a", true],
+    ["v5", "S5", "Row without a remove action", "Someone", "#1e3a8a,#60a5fa", false],
+  ];
+  const contents = document.getElementById("contents");
+  videos.forEach(([videoId, setVideoId, title, channel, grad, removable], i) => {
+    const row = document.createElement("ytd-playlist-video-renderer");
+    const idx = document.createElement("div"); idx.id = "index-container"; idx.textContent = String(508 + i);
+    const thumb = document.createElement("ytd-thumbnail"); thumb.id = "thumbnail";
+    const ta = document.createElement("a"); ta.id = "thumbnail"; ta.href = `#watch-${videoId}`; ta.style.background = `linear-gradient(135deg,${grad})`;
+    thumb.append(ta);
+    const meta = document.createElement("div"); meta.id = "meta";
+    const a = document.createElement("a"); a.id = "video-title"; a.href = `#watch-${videoId}`; a.textContent = title;
+    const by = document.createElement("div"); by.className = "by"; by.textContent = `${channel} • 1mo ago`;
+    meta.append(a, by);
+    const menu = document.createElement("div"); menu.id = "menu";
+    const mb = document.createElement("button"); mb.textContent = "⋮";
+    mb.addEventListener("click", () => { const m = document.getElementById("menus"); m.textContent = String(+m.textContent + 1); });
+    menu.append(mb);
+    row.append(idx, thumb, meta, menu);
+    row.data = { videoId, setVideoId, title: { simpleText: title } };
+    if (removable) {
+      row.data.menu = { menuRenderer: { items: [
+        { menuServiceItemRenderer: { serviceEndpoint: { playlistEditEndpoint: { playlistId: "WL", actions: [{ setVideoId, action: "ACTION_REMOVE_VIDEO" }] } } } },
+      ] } };
+    }
+    contents.append(row);
+  });
+  // ?rows=N adds N extra removable rows, for checking speed on long playlists.
+  const extra = Number(new URLSearchParams(location.search).get("rows") || 0);
+  for (let i = 0; i < extra; i++) {
+    const row = document.createElement("ytd-playlist-video-renderer");
+    const thumb = document.createElement("ytd-thumbnail");
+    const ta = document.createElement("a"); ta.href = `#watch-x${i}`; thumb.append(ta);
+    const meta = document.createElement("div"); meta.id = "meta";
+    const a = document.createElement("a"); a.id = "video-title"; a.href = `#watch-x${i}`; a.textContent = `Extra video ${i}`;
+    meta.append(a);
+    row.append(thumb, meta);
+    const sv = `X${i}`;
+    row.data = { videoId: `x${i}`, setVideoId: sv, menu: { menuRenderer: { items: [
+      { menuServiceItemRenderer: { serviceEndpoint: { playlistEditEndpoint: { playlistId: "WL", actions: [{ setVideoId: sv, action: "ACTION_REMOVE_VIDEO" }] } } } },
+    ] } } };
+    contents.append(row);
+  }
+</script>
+<script src="../src/core/router.js"></script>
+<script src="../src/features/playlist-select/selection.js"></script>
+<script src="../src/features/playlist-select/row-data.js"></script>
+<script src="../src/features/playlist-select/api.js"></script>
+<script src="../src/features/playlist-select/ui.js"></script>
+<script src="../src/features/playlist-select/index.js"></script>
+<script>
+  // The router only starts the feature on /playlist; start it directly here.
+  YTX.features.find((f) => f.name === "playlist-select").start();
+</script>
+</body>
+</html>

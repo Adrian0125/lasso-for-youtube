@@ -1,0 +1,108 @@
+/* Playlist multi-select. Uses YouTube's theme variables so dark and light both work. */
+
+ytd-playlist-video-renderer ytd-thumbnail { position: relative; }
+
+.ytx-check {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 3;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.12s ease, background-color 0.12s ease;
+  display: grid;
+  place-items: center;
+}
+.ytx-check::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  margin-top: -2px;
+  border: solid #0f0f0f;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+  opacity: 0;
+}
+ytd-playlist-video-renderer:hover .ytx-check,
+html.ytx-select-mode .ytx-check { opacity: 1; }
+.ytx-check:hover { background: rgba(0, 0, 0, 0.7); }
+.ytx-check[aria-checked="true"] {
+  background: var(--yt-spec-call-to-action, #3ea6ff);
+  border-color: var(--yt-spec-call-to-action, #3ea6ff);
+}
+.ytx-check[aria-checked="true"]::after { opacity: 1; }
+
+ytd-playlist-video-renderer.ytx-selected {
+  background: rgba(62, 166, 255, 0.16);
+  border-radius: 12px;
+}
+ytd-playlist-video-renderer.ytx-removed { display: none !important; }
+
+html.ytx-select-mode ytd-playlist-video-renderer[data-ytx-key] {
+  cursor: pointer;
+  user-select: none;
+}
+html.ytx-select-mode ytd-playlist-video-renderer[data-ytx-key] a { cursor: pointer; }
+
+.ytx-actions {
+  display: none;
+  gap: 8px;
+  margin-top: 12px;
+  width: 100%;
+}
+html.ytx-select-mode .ytx-actions { display: flex; }
+.ytx-actions.ytx-floating {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 2300;
+  width: auto;
+  margin: 0;
+  padding: 8px;
+  border-radius: 28px;
+  background: var(--yt-spec-raised-background, #212121);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+.ytx-btn {
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 18px;
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ytx-btn:disabled { opacity: 0.6; cursor: default; }
+.ytx-remove { flex: 1; background: #cc0000; color: #fff; }
+.ytx-remove:hover:not(:disabled) { background: #e00000; }
+.ytx-clear {
+  background: var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.1));
+  color: var(--yt-spec-text-primary, #f1f1f1);
+}
+.ytx-clear:hover:not(:disabled) { background: var(--yt-spec-button-chip-background-hover, rgba(255, 255, 255, 0.2)); }
+
+.ytx-toast {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 2400;
+  max-width: 420px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--yt-spec-text-primary, #f1f1f1);
+  color: var(--yt-spec-base-background, #0f0f0f);
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}

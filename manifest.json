@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Lasso: Multi-select for YouTube playlists",
+  "short_name": "Lasso",
+  "version": "0.1.0",
+  "description": "Select many videos in any YouTube playlist and remove them in one click. Free and open source.",
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": [
+        "src/core/router.js",
+        "src/features/playlist-select/selection.js",
+        "src/features/playlist-select/row-data.js",
+        "src/features/playlist-select/api.js",
+        "src/features/playlist-select/ui.js",
+        "src/features/playlist-select/index.js",
+        "src/main.js"
+      ],
+      "css": ["src/features/playlist-select/styles.css"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Lasso: a rope loop with a coiled knot, holding three stacked plays. -->
+  <g fill="none" stroke="#FF1F2D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M84 84 C 100 66, 106 44, 94 32 C 80 18, 46 20, 32 34 C 18 48, 20 76, 34 90 C 48 102, 72 98, 84 86"/>
+    <path d="M92 88 C 98 86, 102 84, 108 82"/>
+    <path d="M82 96 C 80 100, 79 104, 78 110"/>
+  </g>
+  <g fill="#FF1F2D" transform="rotate(-14 85 88)">
+    <rect x="72" y="77" width="27" height="10" rx="5"/>
+    <rect x="70" y="89" width="27" height="10" rx="5"/>
+  </g>
+  <g fill="#FF1F2D" stroke="#FF1F2D" stroke-width="6" stroke-linejoin="round">
+    <path d="M40 52 L62 64 L40 76 Z" opacity=".35"/>
+    <path d="M46 50 L70 64 L46 78 Z" opacity=".6"/>
+    <path d="M53 48 L80 64 L53 80 Z"/>
+  </g>
+</svg>

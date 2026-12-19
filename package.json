@@ -1,0 +1,7 @@
+{
+  "name": "lasso-for-youtube",
+  "private": true,
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.js\""
+  }
+}
