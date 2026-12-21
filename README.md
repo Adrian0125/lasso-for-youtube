@@ -2,7 +2,7 @@
 
 <h1 align="center">Lasso</h1>
 
-<p align="center"><b>Multi-select for YouTube playlists.</b><br>Select many videos in any YouTube playlist and remove them in one click. Free and open source.</p>
+<p align="center"><b>Multi-select for YouTube playlists.</b><br>Select many videos in your YouTube playlists and remove them in one click. Free and open source.</p>
 
 Works in Chrome, Brave, Edge and other Chromium browsers.
 

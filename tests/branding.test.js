@@ -43,7 +43,7 @@ test("manifest icons exist at their declared size with transparent corners", () 
 test("manifest carries the Lasso branding", () => {
   assert.equal(manifest.name, "Lasso: Multi-select for YouTube playlists");
   assert.equal(manifest.short_name, "Lasso");
-  assert.equal(manifest.description, "Select many videos in any YouTube playlist and remove them in one click. Free and open source.");
+  assert.equal(manifest.description, "Select many videos in your YouTube playlists and remove them in one click. Free and open source.");
   assert.ok(manifest.description.length <= 132, "store short description is at most 132 characters");
 });
 

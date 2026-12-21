@@ -3,7 +3,7 @@
   "name": "Lasso: Multi-select for YouTube playlists",
   "short_name": "Lasso",
   "version": "0.1.0",
-  "description": "Select many videos in any YouTube playlist and remove them in one click. Free and open source.",
+  "description": "Select many videos in your YouTube playlists and remove them in one click. Free and open source.",
   "icons": {
     "16": "assets/icons/icon-16.png",
     "32": "assets/icons/icon-32.png",
