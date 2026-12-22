@@ -3,7 +3,12 @@
 (function () {
   const ROW = "ytd-playlist-video-renderer";
   const ROOT = 'ytd-browse[page-subtype="playlist"]';
-  const PANEL_HOST = "ytd-playlist-header-renderer div.thumbnail-and-metadata-wrapper";
+  // Watch later uses the first side panel, playlists you create use the second.
+  // Both can be in the page at once with one hidden.
+  const HEADERS = [
+    { header: "ytd-playlist-header-renderer", host: "div.thumbnail-and-metadata-wrapper" },
+    { header: "yt-page-header-renderer", host: ".ytPageHeaderViewModelHeadlineInfo:has(> yt-flexible-actions-view-model)" },
+  ];
   const COUNT_RE = /^([\d.,\s]+)\s+videos?$/i;
 
   // Survives stop/start: YouTube can keep the playlist page alive and show it again on Back.
@@ -108,6 +113,15 @@
       box.setAttribute("aria-checked", String(selected));
     }
 
+    // The side panel on screen, as { header, host }, or null.
+    function sidePanel() {
+      for (const { header, host } of HEADERS) {
+        const shown = [...(root?.querySelectorAll(header) ?? [])].find((h) => h.getClientRects().length > 0);
+        if (shown) return { header: shown, host: shown.querySelector(host) };
+      }
+      return null;
+    }
+
     function ensurePanel() {
       if (!panel) {
         panel = el("div", "ytx-actions");
@@ -119,7 +133,7 @@
         panel.append(removeBtn, clearBtn);
         renderPanel();
       }
-      const host = root?.querySelector(PANEL_HOST) ?? null;
+      const host = sidePanel()?.host ?? null;
       const parent = host ?? document.body;
       panel.classList.toggle("ytx-floating", !host);
       if (panel.parentElement !== parent) parent.append(panel);
@@ -171,6 +185,7 @@
         row.classList.toggle("ytx-selected", selected);
         row.querySelector(":scope .ytx-check")?.setAttribute("aria-checked", String(selected));
       }
+      if (size > 0) ensurePanel(); // the side panel may have appeared since the last sync
       renderPanel();
     }
 
@@ -263,7 +278,7 @@
       decrementCount(n) {
         if (!n || !root) return;
         try {
-          const header = root.querySelector("ytd-playlist-header-renderer");
+          const header = sidePanel()?.header;
           if (!header) return;
           // Deepest element whose whole text reads like "1,234 videos".
           const match = [...header.querySelectorAll("*")].reverse().find((node) => COUNT_RE.test(node.textContent.trim()));

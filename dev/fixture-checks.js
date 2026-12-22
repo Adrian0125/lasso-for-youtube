@@ -1,5 +1,6 @@
 // Regression checks for the page behavior. Open /dev/fixture.html?list=WL&rows=2000,
 // paste this into the DevTools console, and every result should have pass: true.
+// Run it again with &header=page for the side panel on playlists you create.
 (async () => {
   const frame = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -55,6 +56,18 @@
   feature.start();
   await frame();
   results.R5_navMidRemove = { row3Hidden: getComputedStyle(rowN(3)).display === "none", pass: getComputedStyle(rowN(3)).display === "none" };
+
+  // R6: the buttons sit in the visible side panel, and removing updates its video count.
+  await reset();
+  const side = [...document.querySelectorAll("ytd-playlist-header-renderer, yt-page-header-renderer")].find((h) => h.getClientRects().length);
+  const countIn = () => Number(side.textContent.match(/(\d+)\s+videos/)[1]);
+  const before = countIn();
+  rowN(1).querySelector(".ytx-check").click();
+  const bar = document.querySelector(".ytx-actions");
+  const docked = side.contains(bar) && !bar.classList.contains("ytx-floating") && bar.getClientRects().length > 0;
+  document.querySelector(".ytx-remove").click();
+  await sleep(600);
+  results.R6_sidePanel = { docked, before, after: countIn(), pass: docked && countIn() === before - 1 };
 
   return results;
 })()

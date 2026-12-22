@@ -7,6 +7,7 @@
   Fake YouTube playlist page that mirrors the live Watch Later structure (dumped 2026-12-19).
   Open it in a browser to try the feature without a YouTube account.
   Add ?fail to the URL to make the remove request fail.
+  Add ?header=page for the side panel YouTube uses on playlists you create (dumped 2026-12-21).
 -->
 <link rel="stylesheet" href="../src/features/playlist-select/styles.css">
 <style>
@@ -16,6 +17,9 @@
   ytd-playlist-header-renderer { display:block; width:300px; flex:none; }
   .thumbnail-and-metadata-wrapper { background:linear-gradient(#2a3140,#1b1f27); border-radius:16px; padding:20px; }
   .thumbnail-and-metadata-wrapper h1 { font-size:24px; margin:12px 0 6px; }
+  yt-page-header-renderer { width:300px; flex:none; }
+  yt-page-header-renderer:not([hidden]) { display:block; }
+  .ytPageHeaderViewModelContent { background:#2d5074; color:#fff; border-radius:16px; padding:20px; }
   .buttons { display:flex; gap:8px; margin-top:12px; }
   .buttons a { flex:1; text-align:center; padding:9px 0; border-radius:18px; text-decoration:none; font-weight:500; font-size:14px; }
   .play { background:#fff; color:#0f0f0f; } .shuffle { background:rgba(255,255,255,.1); color:#f1f1f1; }
@@ -44,10 +48,25 @@
       </div>
     </div></div>
   </ytd-playlist-header-renderer>
+  <yt-page-header-renderer hidden>
+    <div class="ytPageHeaderViewModelContent">
+      <h1>My playlist</h1>
+      <div class="ytContentMetadataViewModelMetadataRow"><span>Playlist</span><span> • </span><span class="count">5 videos</span></div>
+      <div class="ytPageHeaderViewModelHeadlineInfo">
+        <yt-flexible-actions-view-model><div class="buttons"><a class="play" href="#play-all">Play all</a></div></yt-flexible-actions-view-model>
+      </div>
+    </div>
+  </yt-page-header-renderer>
   <ytd-playlist-video-list-renderer><div id="contents"></div></ytd-playlist-video-list-renderer>
 </ytd-browse>
 
 <script>
+  // YouTube keeps both panels in the page and hides the one it isn't using.
+  if (new URLSearchParams(location.search).get("header") === "page") {
+    document.querySelector("ytd-playlist-header-renderer").style.display = "none";
+    document.querySelector("yt-page-header-renderer").hidden = false;
+  }
+
   // Fake environment
   Object.defineProperty(document, "cookie", { get: () => "PREF=x; SAPISID=fakesapisid; __Secure-3PAPISID=fake3p" });
   window.ytcfg = { get: (k) => ({ INNERTUBE_API_KEY: "fake-key", INNERTUBE_CONTEXT: { client: { clientName: "WEB" } }, SESSION_INDEX: 0, INNERTUBE_CONTEXT_CLIENT_NAME: 1, INNERTUBE_CLIENT_VERSION: "2.0" })[k] };
