@@ -1,24 +1,26 @@
-<p align="center"><img src="assets/icons/icon-128.png" width="96" height="96" alt="Lasso logo"></p>
+<p align="center"><a href="#install"><img src="assets/readme/banner.png" width="100%" alt="Lasso — Multi-select for YouTube playlists"></a></p>
 
-<h1 align="center">Lasso</h1>
+Cleaning up **Watch later**? Select the videos you’re done with and remove them in one click. Lasso works on any YouTube playlist you can edit.
 
-<p align="center"><b>Multi-select for YouTube playlists.</b><br>Select many videos in your YouTube playlists and remove them in one click. Free and open source.</p>
+**[Install Lasso](#install)** · Free and open source · Chrome, Brave, Edge and other Chromium browsers
 
-Works in Chrome, Brave, Edge and other Chromium browsers.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/demo-dark.webp">
+  <img src="assets/readme/demo-light.webp" width="100%" alt="Five videos selected in a YouTube playlist, then removed together with one click">
+</picture>
+
+<sub>Films © Blender Foundation / Blender Studio, CC BY</sub>
 
 ## Features
 
-### Select and remove playlist videos
+- **Start with one video.** Hover over its thumbnail and click the round checkbox.
+- **Pick the rest.** Click anywhere on another row to select it. Click again to deselect it. Videos stay closed and the ⋮ menu still works.
+- **Select a range.** Shift-click a second video to select or deselect the whole stretch between the two. Scroll to load more videos first if you need them. YouTube loads 100 at a time.
+- **Remove your selection.** Check the count on **Remove N selected** below the playlist controls. Clicking it removes those videos immediately, **without confirmation or undo**. The rows disappear right away. YouTube updates the numbering on reload.
 
-On any playlist you can edit (Watch later, your own playlists), you can remove several videos in **n + 1 clicks**:
+To leave select mode without removing anything, press **Esc**, click **Clear** or deselect the last video.
 
-1. Hover a video's thumbnail and click the round checkbox in its corner. That turns on **select mode**.
-2. In select mode, clicking anywhere on a video (thumbnail, title, empty space) selects or unselects it. It never opens the video. The ⋮ menu still works. Shift-click selects or unselects a whole range.
-3. Click **Remove N selected** under Play all / Shuffle.
-
-Select mode ends when nothing is selected: unselect the last video, click **Clear**, press **Esc**, or finish a removal.
-
-There's no confirmation and no undo. Removed rows disappear right away. Their position numbers update the next time you reload. Only loaded videos can be selected: YouTube loads 100 at a time as you scroll.
+Lasso collects no data, has no servers and sends requests only to youtube.com.
 
 ## Install
 
