@@ -20,7 +20,7 @@ Cleaning up **Watch later**? Select the videos you’re done with and remove the
 
 To leave select mode without removing anything, press **Esc**, click **Clear** or deselect the last video.
 
-Lasso collects no data, has no servers and sends requests only to youtube.com.
+Lasso has no servers and no tracking, and it sends requests only to youtube.com. See the [privacy policy](PRIVACY.md).
 
 ## Install
 
@@ -60,7 +60,7 @@ Lasso is an unofficial, independent project. It is not affiliated with, endorsed
 
 It works through YouTube's own web page and the internal API that page uses. Neither is a public, documented interface, so a YouTube update can break Lasso at any time. If it does, please open an issue.
 
-Removals happen immediately on your YouTube account and can't be undone by Lasso. Lasso sends requests only to youtube.com. It collects nothing and has no servers.
+Removals happen immediately on your YouTube account and can't be undone by Lasso. Lasso uses your YouTube sign-in cookies in your browser to sign those requests, and sends them only to youtube.com. It saves nothing and has no servers. The [privacy policy](PRIVACY.md) has the details.
 
 ## Development
 
