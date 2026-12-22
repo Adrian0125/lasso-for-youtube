@@ -24,13 +24,13 @@ Lasso has no servers and no tracking, and it sends requests only to youtube.com.
 
 ## Install
 
-Lasso isn't in the Chrome Web Store yet, so you install it from this repository. It takes about a minute.
+Lasso isn't in the Chrome Web Store yet, so you install it by hand. It takes about a minute.
 
 ### 1. Get the files
 
 Pick one:
 
-- **Download ZIP (no tools needed):** on this page, click the green **Code** button, then **Download ZIP**. Unzip it into a folder you'll keep, for example `Documents/lasso`.
+- **Download (no tools needed):** get [lasso.zip](https://github.com/Adrian0125/lasso-for-youtube/releases/latest/download/lasso.zip) from the [latest release](https://github.com/Adrian0125/lasso-for-youtube/releases/latest). Unzip it into a folder you'll keep, for example `Documents/lasso`.
 - **Git:** `git clone https://github.com/Adrian0125/lasso-for-youtube.git`
 
 Keep the folder where it is. The browser loads the extension from that folder every time it starts, so moving or deleting it removes the extension.
@@ -39,7 +39,7 @@ Keep the folder where it is. The browser loads the extension from that folder ev
 
 1. Open the extensions page: type `chrome://extensions` in the address bar (`brave://extensions` in Brave, `edge://extensions` in Edge).
 2. Turn on **Developer mode** (top right; in Edge it's on the left).
-3. Click **Load unpacked** and select the folder that contains `manifest.json`. With the ZIP, that's usually the folder ending in `-main`, one level inside where you unzipped it.
+3. Click **Load unpacked** and select the folder that contains `manifest.json`.
 4. Reload any open YouTube tabs.
 
 Open one of your playlists, for example [Watch later](https://www.youtube.com/playlist?list=WL), and hover a video's thumbnail. The round checkbox means it's working.
@@ -48,7 +48,7 @@ Your browser may show a notice about developer-mode extensions when it starts. T
 
 ### Update
 
-Download the ZIP again and replace the folder's contents, or run `git pull` in it. Then click the reload icon (↻) on Lasso's card on the extensions page, and reload YouTube.
+Download [lasso.zip](https://github.com/Adrian0125/lasso-for-youtube/releases/latest/download/lasso.zip) again and replace the folder's contents, or run `git pull` in it. Then click the reload icon (↻) on Lasso's card on the extensions page, and reload YouTube.
 
 ### Uninstall
 
